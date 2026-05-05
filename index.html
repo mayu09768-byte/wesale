@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وِصال</title>
+    <link href="" rel="stylesheet">
+
+    <style>
+        /* ===== style.css ===== */
+        body{
+            margin:0;
+            font-family: "Tajawal", Arial, sans-serif;
+            background: linear-gradient(135deg, #e9f5ec, #d6ead8, #e9f5ec);
+            background-attachment: fixed;
+            text-align:center;
+            direction: rtl;
+            color:#333;
+        }
+
+        .page{
+            animation: fade 0.5s ease-in-out;
+        }
+        @keyframes fade{
+            from{opacity:0; transform: translateY(10px);}
+            to{opacity:1; transform: translateY(0);}
+        }
+
+        .top-bar{
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            height:85px;
+            width:100%;
+            box-shadow:0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .top-icon{
+            position:absolute;
+            top:15px;
+            left:15px;
+            width:80px;
+            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3));
+        }
+
+        .logo-section{
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            padding:45px 0;
+            color:white;
+            border-bottom-left-radius:30px;
+            border-bottom-right-radius:30px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.25);
+        }
+
+        .logo-section h1{
+            font-size:48px;
+            margin:0;
+            letter-spacing:3px;
+            text-shadow:0 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .logo-section h2{
+            font-size:23px;
+            margin-top:10px;
+            opacity:0.95;
+        }
+
+        .center-content{
+            margin:40px auto;
+            width:85%;
+            max-width:650px;
+            background:white;
+            padding:35px;
+            border-radius:20px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.15);
+            backdrop-filter: blur(4px);
+            border:1px solid #d8e8d8;
+        }
+
+        .center-content p{
+            font-size:19px;
+            line-height:1.9;
+            color:#444;
+        }
+
+        .btn-login{
+            display:inline-block;
+            margin:12px;
+            padding:14px 40px;
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+            color:white;
+            text-decoration:none;
+            border-radius:14px;
+            font-size:19px;
+            cursor:pointer;
+            border:none;
+            transition:0.25s;
+            box-shadow:0 5px 12px rgba(0,0,0,0.2);
+            font-family: "Tajawal", Arial, sans-serif;
+        }
+
+        .btn-login:hover{
+            background-color:#1b5e20;
+            transform:scale(1.08);
+        }
+
+        .login-form{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            margin-top:20px;
+        }
+
+        .login-form input{
+            width:85%;
+            padding:14px;
+            margin:12px 0;
+            border-radius:12px;
+            border:1px solid #bbb;
+            font-size:17px;
+            transition:0.25s;
+            background:#fafafa;
+            font-family: "Tajawal", Arial, sans-serif;
+        }
+
+        .login-form input:focus{
+            border-color:#2e7d32;
+            outline:none;
+            box-shadow:0 0 10px rgba(46,125,50,0.4);
+        }
+
+        .login-form button{
+            width:60%;
+            padding:14px;
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+            color:white;
+            border:none;
+            border-radius:12px;
+            font-size:18px;
+            cursor:pointer;
+            transition:0.25s;
+            box-shadow:0 5px 12px rgba(0,0,0,0.2);
+            font-family: "Tajawal", Arial, sans-serif;
+        }
+
+        .login-form button:hover{
+            background-color:#1b5e20;
+            transform:scale(1.08);
+        }
+
+        #services {
+            position: relative;
+        }
+
+        #services::before {
+            content: "وِصال";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 150px;
+            color: rgba(46, 125, 50, 0.06);
+            font-weight: bold;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .services-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .service-item {
+            background: #f1f8f2;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow:0 6px 16px rgba(0,0,0,0.12);
+            font-size: 20px;
+            color: #1b5e20;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s;
+            border: 2px solid #cfe8d0;
+            text-align:center;
+        }
+
+        .service-item:hover {
+            transform: scale(1.07);
+            background: #e3f2e5;
+            box-shadow:0 8px 20px rgba(0,0,0,0.18);
+        }
+
+        .service-item input[type="radio"] {
+            display: none;
+        }
+
+        .service-item input[type="radio"]:checked + span {
+            color: white;
+            background: #2e7d32;
+            padding: 10px 18px;
+            border-radius: 12px;
+        }
+
+        /* ===== إضافات داخلية ===== */
+        .page { display: none; }
+        .active { display: block; }
+
+        .payment-box{
+            margin-top:20px;
+            padding:20px;
+            border:1px solid #ddd;
+            border-radius:12px;
+            background:#fff;
+        }
+
+        .payment-box input,
+        .payment-box select{
+            width: 80%;
+            max-width: 320px;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: "Tajawal", Arial, sans-serif;
+        }
+
+        #successMessage{
+            display:none;
+            margin-top:15px;
+            color:green;
+            font-weight:bold;
+        }
+
+        #appleNote{ display:none; }
+        #cardFields{ display:none; }
+
+        /* حقول الدعم الشخصي */
+        .service-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .service-form label {
+            width: 85%;
+            text-align: right;
+            font-weight: bold;
+            color: #1b5e20;
+            font-size: 16px;
+            margin-top: 5px;
+        }
+
+        .service-form input,
+        .service-form select,
+        .service-form textarea {
+            width: 85%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #bbb;
+            font-size: 16px;
+            background: #fafafa;
+            transition: 0.25s;
+            font-family: "Tajawal", Arial, sans-serif;
+        }
+
+        .service-form input:focus,
+        .service-form select:focus {
+            border-color: #2e7d32;
+            outline: none;
+            box-shadow: 0 0 8px rgba(46,125,50,0.3);
+        }
+
+        .service-form .location-btn {
+            width: 85%;
+            padding: 10px;
+            background: #e8f5e9;
+            color: #1b5e20;
+            border: 1px solid #a5d6a7;
+            border-radius: 10px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: "Tajawal", Arial, sans-serif;
+        }
+
+        .service-form .location-btn:hover { background: #c8e6c9; }
+
+        /* نتائج البحث */
+        .results-box {
+            margin-top: 20px;
+            background: #f1f8f2;
+            border-radius: 14px;
+            padding: 15px;
+            border: 1px solid #cfe8d0;
+            text-align: right;
+        }
+
+        .results-box h3 { color: #1b5e20; margin-bottom: 10px; }
+        .results-box ul { list-style: none; padding: 0; margin: 0; }
+        .results-box ul li {
+            padding: 10px 5px;
+            border-bottom: 1px solid #d8ead8;
+            font-size: 16px;
+            color: #333;
+        }
+        .results-box ul li:last-child { border-bottom: none; }
+
+        /* حقول الصيانة والطلب */
+        #maintenance .center-content input,
+        #maintenance .center-content textarea,
+        #order .center-content input,
+        #order .center-content textarea {
+            display: block;
+            width: 85%;
+            margin: 8px auto;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #bbb;
+            font-size: 16px;
+            background: #fafafa;
+            font-family: "Tajawal", Arial, sans-serif;
+        }
+
+        #maintenance .center-content h3,
+        #order .center-content h3 {
+            color: #1b5e20;
+            margin: 15px 0 5px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            width: 85%;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            font-weight: normal;
+            color: #333;
+            width: auto;
+            margin: 0;
+        }
+
+        #transportForm {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        #transportForm input {
+            width: 85%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #bbb;
+            font-size: 16px;
+            background: #fafafa;
+            font-family: "Tajawal", Arial, sans-serif;
+        }
+
+        #guide .center-content input {
+            width: 85%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #bbb;
+            font-size: 16px;
+            background: #fafafa;
+            display: block;
+            margin: 10px auto;
+            font-family: "Tajawal", Arial, sans-serif;
+        }
+
+        #suggestions {
+            background: #f1f8f2;
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin: 15px auto;
+            max-width: 85%;
+            text-align: right;
+            border: 1px solid #cfe8d0;
+        }
+
+        #suggestions p {
+            margin: 6px 0;
+            font-size: 16px;
+            color: #2e7d32;
+        }
+    </style>
+
+<script>
+function showPage(pageId){
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    window.scrollTo(0,0);
+}
+
+function saveUserData(){
+    // جلب القيم من المدخلات
+    let firstName = document.getElementById("firstName").value.trim();
+    let lastName  = document.getElementById("lastName").value.trim();
+    let email     = document.getElementById("email").value.trim();
+    let phone     = document.getElementById("phone").value.trim();
+
+    // التأكد أن المستخدم عبّأ البيانات
+    if(firstName !== "" && lastName !== ""){
+        // حفظ الاسم للترحيب
+        localStorage.setItem("userName", firstName + " " + lastName);
+        
+        // الانتقال فوراً لصفحة نوع الإعاقة
+        showPage('disability');
+    } else {
+        alert("من فضلك أكمل البيانات المطلوبة");
+    }
+}
+
+function loginUser(){
+    let user = document.getElementById("user").value;
+    let pass = document.getElementById("pass").value;
+    if(user.trim() !== "" && pass.trim() !== ""){
+        showPage('disability');
+    }
+}
+
+window.onload = function(){
+    let name = localStorage.getItem("userName");
+    if(name){
+        document.getElementById("welcomeText").innerText = "مرحبا " + name;
+    }
+}
+</script>
+
+</head>
+
+<body>
+
+<header class="top-bar"></header>
+<img src="logo.png" class="top-icon">
+
+<!-- الصفحة الرئيسية -->
+<div id="home" class="page active">
+    <div class="logo-section">
+        <h1>وِصالْ</h1>
+        <h2 id=>مرحبا</h2>
+    </div>
+    <div class="center-content">
+        <p>
+            وِصالْ منصة رقمية صُممت لتكون جسرًا يربط ذوي الهمم بالخدمات التي تسهّل حياتهم اليومية.
+            نسعى إلى توفير حلول ذكية وميسّرة تساعد على التنقل بسهولة، والحصول على الدعم،
+            والوصول إلى الأماكن المناسبة، لنمنح المستخدم تجربة أكثر راحة واستقلالية وثقة
+        </p>
+   <button class="btn-login" onclick="showPage('gate')">ابدأ</button>
+    </div>
+</div>
+<!-- صفحة بوابة الدخول -->
+<div id="gate" class="page">
+    <div class="logo-section">
+        <h1>وِصالْ</h1>
+        <h2>مرحباً بك</h2>
+    </div>
+    <div class="center-content">
+        <p>يرجى اختيار الإجراء المناسب للمتابعة</p>
+        <button class="btn-login" onclick="showPage('intro')">إنشاء حساب جديد</button>
+        <br>
+        <button class="btn-login" style="background: #fff; color: #1b5e20; border: 2px solid #1b5e20;" onclick="showPage('login')">تسجيل الدخول</button>
+        <br><br>
+        <button class="btn-login" style="padding: 8px 20px; font-size: 15px; background: #666;" onclick="showPage('home')">رجوع</button>
+    </div>
+</div>
+
+<!-- إنشاء حساب -->
+<div id="intro" class="page">
+    <div class="logo-section">
+        <h1>وِصالْ</h1>
+        <h2>إنشاء حساب</h2>
+    </div>
+    <div class="center-content">
+        <form class="login-form" onsubmit="event.preventDefault(); saveUserData();">
+            <input id="firstName" type="text"  placeholder="الاسم الأول" required>
+            <input id="lastName"  type="text"  placeholder="اسم العائلة" required>
+            <input id="email"     type="email" placeholder="البريد الإلكتروني" required>
+            <input id="phone"     type="tel"   placeholder="رقم الجوال" required>
+            <button type="submit">التالي</button>
+        </form>
+        <button class="btn-login" onclick="showPage('home')">رجوع</button>
+    </div>
+</div>
+
+<!-- تسجيل الدخول -->
+<div id="login" class="page">
+    <div class="logo-section">
+        <h1>وِصالْ</h1>
+        <h2>تسجيل الدخول</h2>
+    </div>
+    <div class="center-content">
+        <form class="login-form" onsubmit="event.preventDefault(); loginUser();">
+            <!-- في صفحة تسجيل الدخول -->
+<input id="user" type="text" placeholder="اسم المستخدم" required autocomplete="off">
+<input id="pass" type="password" placeholder="كلمة المرور" required autocomplete="new-password">
+            <button type="submit">دخول</button>
+        </form>
+        <button class="btn-login" onclick="showPage('gate')">رجوع</button>
+    </div>
+</div>
+<!-- اختيار نوع الإعاقة -->
+<div id="disability" class="page">
+    <div class="logo-section"><h1>اختيار نوع الإعاقة</h1></div>
+    <div class="center-content">
+        <div class="services-box">
+            <label class="service-item"><input type="radio" name="type"><span>إعاقة بصرية</span></label>
+            <label class="service-item"><input type="radio" name="type"><span>إعاقة حركية</span></label>
+            <label class="service-item"><input type="radio" name="type"><span>إعاقة سمعية</span></label>
+            <label class="service-item"><input type="radio" name="type"><span>إعاقة ذهنية</span></label>
+            <label class="service-item"><input type="radio" name="type"><span>صعوبات تعلم</span></label>
+            <label class="service-item"><input type="radio" name="type"><span>التوحد</span></label>
+            <label class="service-item"><input type="radio" name="type"><span>اضطراب النطق</span></label>
+            <label class="service-item"><input type="radio" name="type"><span>إعاقات متعددة</span></label>
+            <label class="service-item"><input type="radio" name="type"><span>أفضل عدم الإفصاح</span></label>
+        </div>
+        <button class="btn-login" onclick="showPage('services')">التالي</button>
+        <button class="btn-login" onclick="showPage('login')">رجوع</button>
+    </div>
+</div>
+
+<!-- الخدمات -->
+<div id="services" class="page">
+    <div class="logo-section"><h1>الخدمات الرئيسية</h1></div>
+    <div class="center-content">
+        <div class="services-box">
+            <label class="service-item"><input type="radio" name="service"><span>التنقل</span></label>
+            <label class="service-item"><input type="radio" name="service"><span>الدعم الشخصي</span></label>
+            <label class="service-item"><input type="radio" name="service"><span>البيئة المهيأة</span></label>
+            <label class="service-item"><input type="radio" name="service"><span>الإرشاد الذكي</span></label>
+            <label class="service-item"><input type="radio" name="service"><span>الصيانة</span></label>
+            <label class="service-item"><input type="radio" name="service"><span>الطلب السريع</span></label>
+        </div>
+        <button class="btn-login" onclick="goService()">اختيار الخدمة</button>
+        <button class="btn-login" onclick="showPage('disability')">رجوع</button>
+    </div>
+</div>
+
+<!-- التنقل -->
+<div id="transport" class="page">
+    <div class="logo-section"><h1>التنقل</h1></div>
+    <div class="center-content">
+        <form id="transportForm" onsubmit="processTransport(event)">
+            <input id="transportLocation" placeholder="الموقع" required>
+            <input id="transportTime" type="time" required>
+            <button type="submit" class="btn-login">حجز</button>
+        </form>
+        <button class="btn-login" onclick="showPage('services')">رجوع</button>
+    </div>
+</div>
+
+<!-- الدفع (تنقل) -->
+<div id="payment" class="page">
+    <div class="logo-section"><h1>الدفع</h1></div>
+    <div class="center-content payment-box">
+        <h2>ملخص الطلب</h2>
+        <p>الخدمة: <span id="payService">غير محدد</span></p>
+        <p>الموقع: <span id="payLocation">غير محدد</span></p>
+        <p>الوقت: <span id="payTime">غير محدد</span></p>
+        <p>السعر: <span id="payPrice">0</span> ريال</p>
+        <h2>اختيار طريقة الدفع</h2>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:15px;margin-top:20px;">
+            <label style="display:flex;align-items:center;gap:10px;font-size:20px;cursor:pointer;">
+                <input type="radio" name="payMethod" value="card" onchange="togglePaymentFields()" style="width:18px;height:18px;margin:0;">
+                <span>بطاقة</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:10px;font-size:20px;cursor:pointer;">
+                <input type="radio" name="payMethod" value="apple" onchange="togglePaymentFields()" style="width:18px;height:18px;margin:0;">
+                <span>Apple Pay</span>
+            </label>
+        </div>
+        <div id="cardFields">
+            <input type="text"  id="cardName"   placeholder="اسم حامل البطاقة">
+            <input type="text"  id="cardNumber" placeholder="رقم البطاقة">
+            <input type="month" id="expiryDate" style="direction:ltr;">
+            <input type="text"  id="cvv" placeholder="CVV" style="direction:ltr;">
+        </div>
+        <div id="appleNote"><p>تم اختيار Apple Pay. اضغط على تأكيد الحجز لإكمال العملية.</p></div>
+        <div class="payment-buttons">
+            <button class="btn-login" onclick="confirmBooking()">تأكيد الحجز</button>
+            <button class="btn-login" onclick="showPage('transport')">رجوع</button>
+        </div>
+        <div id="successMessage">✅ تم تأكيد الحجز والدفع بنجاح</div>
+    </div>
+</div>
+
+<!-- الإرشاد الذكي -->
+<div id="guide" class="page">
+    <div class="logo-section"><h1>الإرشاد الذكي</h1></div>
+    <div class="center-content">
+        <h2>الإرشاد الذكي</h2>
+        <input type="text" id="search" placeholder="ابحث عن خدمة أو مكان">
+        <br>
+        <button class="btn-login" onclick="searchGuide()">بحث</button>
+        <div id="suggestions">
+            <p>اقتراح: أقرب مركز دعم</p>
+            <p>اقتراح: وسائل نقل مناسبة</p>
+        </div>
+        <button class="btn-login" onclick="startGuide()">ابدأ الإرشاد</button>
+        <button class="btn-login" onclick="showPage('services')">رجوع</button>
+    </div>
+</div>
+
+<!-- الدعم الشخصي -->
+<div id="support" class="page">
+    <div class="logo-section"><h1>الدعم الشخصي</h1></div>
+    <div class="center-content">
+        <p>اختر نوع المهمة التي تحتاجها وحدد الوقت والموقع، وسيتم توفير مرافق مناسب لمساعدتك.</p>
+        <form class="service-form" onsubmit="event.preventDefault(); goToSupportPayment();">
+            <label>نوع المهمة:</label>
+            <select id="supportTask" required>
+                <option value="">اختر المهمة</option>
+                <option>مرافقة للمستشفى</option>
+                <option>مرافقة للتسوق</option>
+                <option>مرافقة للجامعة</option>
+                <option>مساعدة منزلية</option>
+                <option>مساعدة في التنقل</option>
+            </select>
+            <label>الوقت:</label>
+            <input type="datetime-local" id="supportTime" required style="direction:ltr;">
+            <label>من (موقعك الحالي):</label>
+            <input type="text" id="fromLocation" placeholder="اكتب موقعك الحالي..." required>
+            <button type="button" class="location-btn" onclick="getSupportLocation()">📍 تحديد موقعي تلقائياً</button>
+            <label>إلى (الوجهة):</label>
+            <input type="text" id="toLocation" placeholder="اكتب الوجهة المطلوبة..." required>
+            <button type="submit" class="btn-login">التالي للدفع</button>
+        </form>
+        <button class="btn-login" onclick="showPage('services')">رجوع</button>
+    </div>
+</div>
+
+<!-- دفع الدعم الشخصي -->
+<div id="supportPayment" class="page">
+    <div class="logo-section"><h1>الدعم الشخصي - الدفع</h1></div>
+    <div class="center-content payment-box" style="text-align:right;">
+        <div style="background:#f1f8f2;padding:18px;border-radius:16px;margin-bottom:20px;border:1px solid #cfe8d0;">
+            <p style="margin:8px 0;"><b>المهمة:</b> <span id="sp_task"></span></p>
+            <p style="margin:8px 0;"><b>الوقت:</b> <span id="sp_time"></span></p>
+            <p style="margin:8px 0;"><b>من:</b> <span id="sp_from"></span></p>
+            <p style="margin:8px 0;"><b>إلى:</b> <span id="sp_to"></span></p>
+            <p style="margin:8px 0;"><b>التكلفة التقديرية:</b> <span style="color:#1b5e20;font-weight:bold;">40 ريال / ساعة</span></p>
+        </div>
+
+        <h2 style="color:#1b5e20;">اختيار طريقة الدفع</h2>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;margin:15px 0;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:18px;">
+                <input type="radio" name="spPay" value="card" onclick="document.getElementById('spCardDiv').style.display='block';document.getElementById('spAppleDiv').style.display='none';">
+                <span>بطاقة</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:18px;">
+                <input type="radio" name="spPay" value="apple" onclick="document.getElementById('spCardDiv').style.display='none';document.getElementById('spAppleDiv').style.display='block';">
+                <span>Apple Pay</span>
+            </label>
+        </div>
+
+        <div id="spCardDiv" style="border:1px solid #ddd;border-radius:16px;padding:18px;margin:15px 0;background:#fff;">
+            <input type="text" id="spName" placeholder="اسم صاحب البطاقة" style="width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-family:Tajawal,Arial,sans-serif;font-size:15px;">
+            <input type="text" id="spNum"  placeholder="رقم البطاقة"      style="width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-family:Tajawal,Arial,sans-serif;font-size:15px;">
+            <div style="display:flex;gap:10px;">
+                <input type="month" id="spExp" style="flex:1;padding:10px;border:1px solid #ccc;border-radius:10px;">
+                <input type="text"  id="spCvv" placeholder="CVV" style="flex:1;padding:10px;border:1px solid #ccc;border-radius:10px;">
+            </div>
+        </div>
+
+        <div id="spAppleDiv" style="border:1px solid #ddd;border-radius:16px;padding:25px;margin:15px 0;display:none;text-align:center;background:#f8f9fa;">
+            سيتم الدفع عبر Apple Pay 🍎
+        </div>
+
+        <div id="spSuccess" style="display:none;color:#155724;background:#d4edda;padding:12px;border-radius:12px;margin:15px 0;text-align:center;font-weight:bold;">
+            ✅ تم تأكيد الدفع وإرسال طلب الدعم بنجاح
+        </div>
+
+        <div style="display:flex;gap:15px;margin-top:15px;">
+            <button class="btn-login" style="flex:1;background:#28a745;border:none;padding:12px;border-radius:10px;font-size:16px;font-weight:bold;" onclick="confirmSupportPayment()">تأكيد الدفع</button>
+            <button class="btn-login" style="flex:1;background:#6c757d;border:none;padding:12px;border-radius:10px;font-size:16px;" onclick="showPage('support')">رجوع</button>
+        </div>
+    </div>
+</div>
+
+<!-- البيئة المهيأة -->
+<div id="places" class="page">
+    <div class="logo-section"><h1>البيئة المهيأة</h1></div>
+    <div class="center-content">
+        <p>ابحث عن أماكن مناسبة في مدن المملكة حسب مستوى الهدوء أو الازدحام.</p>
+        <form class="service-form" id="searchForm" onsubmit="event.preventDefault(); searchPlaces();">
+            <label>اختر المدينة:</label>
+            <select id="citySelect" required>
+                <option value="">اختر</option>
+                <option value="المدينة المنورة">المدينة المنورة</option>
+                <option value="مكة المكرمة">مكة المكرمة</option>
+                <option value="الرياض">الرياض</option>
+                <option value="جدة">جدة</option>
+                <option value="الدمام">الدمام</option>
+            </select>
+
+            <label>اختر نوع المكان:</label>
+            <select id="placeType" required>
+                <option value="">اختر</option>
+                <option value="مطاعم">مطاعم</option>
+                <option value="مقاهي">مقاهي</option>
+                <option value="حدائق">حدائق</option>
+                <option value="مراكز تسوق">مراكز تسوق</option>
+                <option value="مستشفيات">مستشفيات</option>
+            </select>
+
+            <label>اختر مستوى البيئة:</label>
+            <div class="radio-group">
+                <label><input type="radio" name="env" value="هدوء" required> هدوء</label>
+                <label><input type="radio" name="env" value="ازدحام"> ازدحام</label>
+            </div>
+            <button type="submit" class="btn-login">بحث</button>
+        </form>
+
+        <div class="results-box" id="resultsBox" style="display:none;">
+            <h3 id="resultsTitle">نتائج مقترحة:</h3>
+            <ul id="resultsList"></ul>
+        </div>
+        <button class="btn-login" onclick="showPage('services')">رجوع</button>
+    </div>
+</div>
+
+<!-- الصيانة -->
+<div id="maintenance" class="page">
+    <div class="logo-section"><h1>خدمة الصيانة</h1></div>
+    <div class="center-content">
+        <h3>بيانات الجهاز</h3>
+        <input id="deviceInput"  placeholder="نوع الجهاز (مثلاً: كرسي متحرك)">
+        <textarea id="problemInput" placeholder="وصف المشكلة" rows="2"></textarea>
+        <hr style="width:80%;border:0.5px solid #ddd;">
+        <h3>عنوانك (ليصلك الفني)</h3>
+        <input id="m_address"  placeholder="الحي، اسم الشارع، رقم المنزل">
+        <input id="m_floor"    placeholder="رقم الدور / الشقة">
+        <input id="m_landmark" placeholder="معلم مميز (مثلاً: بجانب مسجد...)">
+        <button class="btn-login" onclick="goToMaintenancePayment()">تأكيد وذهاب للدفع</button>
+        <button class="btn-login" onclick="showPage('services')">رجوع</button>
+    </div>
+</div>
+
+<!-- الطلب السريع -->
+<div id="order" class="page">
+    <div class="logo-section"><h1>الطلب السريع</h1></div>
+    <div class="center-content">
+        <h3>بيانات الطلب</h3>
+        <input id="storeInput" placeholder="اسم المتجر أو الصيدلية">
+        <input id="itemInput"  placeholder="اكتب طلبك هنا">
+        <hr style="width:80%;border:0.5px solid #ddd;">
+        <h3>بيانات التوصيل</h3>
+        <input id="o_address" placeholder="عنوان التوصيل (الحي - الشارع)">
+        <textarea id="noteInput" placeholder="ملاحظات إضافية للسائق" rows="2"></textarea>
+        <button class="btn-login" onclick="goToOrderPayment()">إرسال الطلب والدفع</button>
+        <button class="btn-login" onclick="showPage('services')">رجوع</button>
+    </div>
+</div>
+
+<!-- دفع الصيانة والطلب -->
+<div id="payment2" class="page">
+    <div class="logo-section"><h1>ملخص الطلب والدفع</h1></div>
+    <div class="center-content payment-box" style="text-align:right;padding:25px;max-width:500px;margin:auto;">
+        <div style="background:#f8f9fa;padding:18px;border-radius:16px;margin-bottom:25px;">
+            <p style="margin:8px 0;"><b>التفاصيل:</b> <span id="r1"></span></p>
+            <p style="margin:8px 0;"><b>الطلب/المشكلة:</b> <span id="r2"></span></p>
+            <p style="margin:8px 0;"><b>العنوان:</b> <span id="r3"></span></p>
+            <p style="margin:8px 0;"><b>التكلفة التقديرية:</b> <span id="r4"></span></p>
+        </div>
+        <div style="margin:20px 0;display:flex;flex-direction:column;gap:12px;align-items:center;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="radio" name="payOpt" value="card" onclick="document.getElementById('cardDiv').style.display='block';document.getElementById('appleDiv').style.display='none';">
+                <span>بطاقة</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="radio" name="payOpt" value="apple" onclick="document.getElementById('cardDiv').style.display='none';document.getElementById('appleDiv').style.display='block';">
+                <span style="white-space:nowrap;">Apple Pay</span>
+            </label>
+        </div>
+        <div id="cardDiv" style="border:1px solid #ddd;border-radius:16px;padding:18px;margin:20px 0;background:#fff;">
+            <input type="text" id="cName2" placeholder="اسم صاحب البطاقة" style="width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-family:Tajawal,Arial,sans-serif;">
+            <input type="text" id="cNum2"  placeholder="رقم البطاقة"      style="width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-family:Tajawal,Arial,sans-serif;">
+            <div style="display:flex;gap:10px;">
+                <input type="month" id="cExp2" style="flex:1;padding:10px;border:1px solid #ccc;border-radius:10px;">
+                <input type="text"  id="cCvv2" placeholder="CVV" style="flex:1;padding:10px;border:1px solid #ccc;border-radius:10px;">
+            </div>
+        </div>
+        <div id="appleDiv" style="border:1px solid #ddd;border-radius:16px;padding:25px;margin:20px 0;display:none;text-align:center;background:#f8f9fa;">
+            سيتم الدفع عبر Apple Pay
+        </div>
+        <div id="successDiv" style="display:none;color:#155724;background:#d4edda;padding:12px;border-radius:12px;margin:20px 0;text-align:center;font-weight:bold;">
+            ✅ تم تأكيد الدفع بنجاح
+        </div>
+        <div style="display:flex;gap:15px;margin-top:20px;">
+            <button class="btn-login" style="flex:1;background:#28a745;color:white;border:none;padding:12px;border-radius:10px;cursor:pointer;font-size:16px;font-weight:bold;" onclick="
+                let sel=document.querySelector('input[name=&quot;payOpt&quot;]:checked');
+                if(!sel){alert('❌ الرجاء اختيار طريقة الدفع');return;}
+                if(sel.value=='card'){
+                    let n=document.getElementById('cName2').value.trim();
+                    let nu=document.getElementById('cNum2').value.trim();
+                    let e=document.getElementById('cExp2').value;
+                    let c=document.getElementById('cCvv2').value.trim();
+                    if(!n||!nu||!e||!c){alert('❌ الرجاء إدخال جميع بيانات البطاقة');return;}
+                    if(nu.length<13){alert('❌ رقم البطاقة غير مكتمل');return;}
+                }
+                document.getElementById('successDiv').style.display='block';
+                setTimeout(()=>{document.getElementById('successDiv').style.display='none';},3000);
+            ">تأكيد الدفع</button>
+            <button class="btn-login" style="flex:1;background:#6c757d;color:white;border:none;padding:12px;border-radius:10px;cursor:pointer;font-size:16px;" onclick="showPage('services')">إلغاء</button>
+        </div>
+    </div>
+</div>
+
+
+<script>
+// ===== الانتقال للخدمة =====
+function goService(){
+    let selected = document.querySelector('input[name="service"]:checked');
+    if(!selected){ alert("اختر خدمة أولاً"); return; }
+    let s = selected.parentElement.innerText.trim();
+    if(s.includes("التنقل"))       showPage("transport");
+    else if(s.includes("الإرشاد")) showPage("guide");
+    else if(s.includes("الدعم"))   showPage("support");
+    else if(s.includes("البيئة"))  showPage("places");
+    else if(s.includes("الصيانة")) showPage("maintenance");
+    else if(s.includes("الطلب"))   showPage("order");
+    else alert("هذه الخدمة غير مضافة حالياً");
+}
+
+// ===== التنقل =====
+function processTransport(e){
+    e.preventDefault();
+    document.getElementById("payService").innerText  = "التنقل";
+    document.getElementById("payLocation").innerText = document.getElementById("transportLocation").value;
+    document.getElementById("payTime").innerText     = document.getElementById("transportTime").value;
+    document.getElementById("payPrice").innerText    = "25";
+    showPage("payment");
+}
+
+function togglePaymentFields(){
+    let m = document.querySelector('input[name="payMethod"]:checked').value;
+    document.getElementById("cardFields").style.display = m==="card"  ? "block":"none";
+    document.getElementById("appleNote").style.display  = m==="apple" ? "block":"none";
+}
+
+function confirmBooking(){
+    let method = document.querySelector('input[name="payMethod"]:checked');
+    if(!method){ alert("اختر طريقة الدفع"); return; }
+    if(method.value==="card"){
+        if(!document.getElementById("cardName").value.trim() ||
+           !document.getElementById("cardNumber").value.trim() ||
+           !document.getElementById("expiryDate").value ||
+           !document.getElementById("cvv").value.trim()){
+            alert("❌ الرجاء إدخال جميع بيانات البطاقة"); return;
+        }
+    }
+    let msg = document.getElementById("successMessage");
+    msg.style.display="block";
+    setTimeout(()=>{ msg.style.display="none"; },3000);
+}
+
+// ===== الإرشاد =====
+function searchGuide(){
+    let q=document.getElementById("search").value.trim();
+    if(!q){ alert("أدخل كلمة للبحث"); return; }
+    alert("جاري البحث عن: "+q);
+}
+function startGuide(){ alert("بدأ الإرشاد الذكي 🧭"); }
+
+// ===== الدعم الشخصي =====
+function getSupportLocation(){
+    if(navigator.geolocation){
+        navigator.geolocation.getCurrentPosition(function(pos){
+            document.getElementById("fromLocation").value =
+                pos.coords.latitude+", "+pos.coords.longitude;
+        },function(){ alert("تعذّر الحصول على الموقع، يرجى إدخاله يدوياً"); });
+    } else { alert("المتصفح لا يدعم تحديد الموقع"); }
+}
+
+function goToSupportPayment(){
+    let task = document.getElementById("supportTask").value;
+    let time = document.getElementById("supportTime").value;
+    let from = document.getElementById("fromLocation").value.trim();
+    let to   = document.getElementById("toLocation").value.trim();
+    if(!task||!time||!from||!to){ alert("يرجى إكمال جميع الحقول"); return; }
+
+    document.getElementById("sp_task").innerText = task;
+    document.getElementById("sp_time").innerText = time.replace("T"," - ");
+    document.getElementById("sp_from").innerText = from;
+    document.getElementById("sp_to").innerText   = to;
+
+    // إعادة ضبط
+    document.querySelectorAll('input[name="spPay"]').forEach(r=>r.checked=false);
+    document.getElementById("spCardDiv").style.display  = "block";
+    document.getElementById("spAppleDiv").style.display = "none";
+    document.getElementById("spSuccess").style.display  = "none";
+    ["spName","spNum","spExp","spCvv"].forEach(id=>{
+        let el=document.getElementById(id); if(el) el.value="";
+    });
+    showPage("supportPayment");
+}
+
+function confirmSupportPayment(){
+    let sel = document.querySelector('input[name="spPay"]:checked');
+    if(!sel){ alert("❌ الرجاء اختيار طريقة الدفع"); return; }
+    if(sel.value==="card"){
+        let n=document.getElementById("spName").value.trim();
+        let nu=document.getElementById("spNum").value.trim();
+        let e=document.getElementById("spExp").value;
+        let c=document.getElementById("spCvv").value.trim();
+        if(!n||!nu||!e||!c){ alert("❌ الرجاء إدخال جميع بيانات البطاقة"); return; }
+        if(nu.length<13){ alert("❌ رقم البطاقة غير مكتمل"); return; }
+    }
+    document.getElementById("spSuccess").style.display="block";
+    setTimeout(()=>{ document.getElementById("spSuccess").style.display="none"; },3000);
+}
+
+// ===== البيئة المهيأة =====
+const placesData = {
+    "المدينة المنورة": {
+        "مطاعم": {
+            "هدوء": ["مطعم البيك - طريق الملك عبدالعزيز","مطعم الطازج - حي العزيزية","مطعم كودو - قرب المسجد النبوي"],
+            "ازدحام": ["مطاعم مجمع العثيم","مطاعم الحرة مول","مطاعم بوليفارد المدينة"]
+        },
+        "مقاهي": {
+            "هدوء": ["كافيه رو - حي السلام","كافيه كفة - فرع قباء","كافيه هاف مليون - حي السلام"],
+            "ازدحام": ["نمق - سلطانة "," دوبامين - المطل"]
+        },
+        "حدائق": {
+            "هدوء": ["حديقة الملك فهد - شارع الملك عبدالعزيز","حديقة جبل أحد - شمال المدينة","حديقة الهجرة - حي الهجرة"],
+            "ازدحام": ["حديقة العيون - الجرف الشرقي","حديقة الدفاع - حي العزيزية"]
+        },
+        "مراكز تسوق": {
+            "هدوء": ["الحرة مول - غرب المدينة","العثيم مول - حي العزيزية"],
+            "ازدحام": ["النور مول - طريق الملك عبدالله","الراشد مول -طريق الملك عبد العزيز"]
+        },
+        "مستشفيات": {
+            "هدوء": ["مستشفى الأنصار - حي الأنصار","مستشفى الدار - طريق الملك عبدالعزيز"],
+            "ازدحام": ["مستشفى الملك فهد - طريق خالد بن الوليد","مستشفى أحد - حي الإسكان"]
+        }
+    },
+    "مكة المكرمة": {
+        "مطاعم": {
+            "هدوء": ["مطعم الأصيل - حي العزيزية","مطعم نايف - حي الزاهر","مطعم كودو - شارع إبراهيم الخليل"],
+            "ازدحام": ["مطاعم برج البيت","مطاعم مول العزيزية","مطاعم أبراج البيت"]
+        },
+        "مقاهي": {
+            "هدوء": ["كافيه الديوان - حي العزيزية","كافيه بن زيد - حي الزاهر"],
+            "ازدحام": ["كافيهات أجياد مول","كافيهات المسفلة"]
+        },
+        "حدائق": {
+            "هدوء": ["حديقة الملك عبدالعزيز - حي العزيزية","حديقة أجياد - وسط مكة"],
+            "ازدحام": ["حديقة الشميسي - الشميسي","حديقة الملك فهد - حي النسيم"]
+        },
+        "مراكز تسوق": {
+            "هدوء": ["مول العزيزية - حي العزيزية","أبراج البيت مول - المسجد الحرام"],
+            "ازدحام": ["مكة مول - حي الشوقية","البلد التجاري - وسط مكة"]
+        },
+        "مستشفيات": {
+            "هدوء": ["مستشفى الملك عبدالعزيز - حي العزيزية","مستشفى الأجياد - حي أجياد"],
+            "ازدحام": ["مستشفى الملك فيصل - حي الشميسي","مستشفى النور - وسط مكة"]
+        }
+    },
+    "الرياض": {
+        "مطاعم": {
+            "هدوء": ["مطعم نجد القرية - حي السفارات","مطعم لافييت - حي الملقا","مطعم روف - العليا"],
+            "ازدحام": ["مطاعم بوليفارد الرياض","مطاعم طريق الملك فهد","مطاعم مول العرب"]
+        },
+        "مقاهي": {
+            "هدوء": ["كافيه مختبر - حي الملقا","كافيه زيتون - حي المروج","كافيه الهضبة - الرياض بارك"],
+            "ازدحام": ["كافيهات بوليفارد وورلد","كافيهات مول العرب","كافيهات الرياض جاليريا"]
+        },
+        "حدائق": {
+            "هدوء": ["حديقة السلام - حي السلام","حديقة الملك عبدالله - حي الشفاء"],
+            "ازدحام": ["حديقة الملك فهد الوطنية - وسط الرياض","وادي حنيفة - جنوب الرياض"]
+        },
+        "مراكز تسوق": {
+            "هدوء": ["الرياض بارك - طريق الملك عبدالله","روشن بلازا - حي الملقا"],
+            "ازدحام": ["مول العرب - طريق الملك فهد","الرياض جاليريا - العليا","بوليفارد الرياض سيتي"]
+        },
+        "مستشفيات": {
+            "هدوء": ["مستشفى المملكة - حي الملك عبدالله","مستشفى الزهراء - حي الملز"],
+            "ازدحام": ["مستشفى الملك خالد التخصصي للعيون","مستشفى الملك فيصل التخصصي"]
+        }
+    },
+    "جدة": {
+        "مطاعم": {
+            "هدوء": ["مطعم النخيل - كورنيش جدة","مطعم البحر - حي الروضة","مطعم شيف حمادة - حي الزهراء"],
+            "ازدحام": ["مطاعم مول الحمراء","مطاعم جدة السيتي سنتر","مطاعم البلد التاريخي"]
+        },
+        "مقاهي": {
+            "هدوء": ["كافيه التراث - البلد التاريخي","كافيه الكورنيش - حي الشاطئ","كافيه هيذر - حي الروضة"],
+            "ازدحام": ["كافيهات مول الحمراء","كافيهات ريد سي مول"]
+        },
+        "حدائق": {
+            "هدوء": ["حديقة الفردوس - حي الفيصلية","حديقة الأمير فيصل - حي الروضة"],
+            "ازدحام": ["كورنيش جدة - طول الكورنيش","حديقة العائلة - حي الصفاء"]
+        },
+        "مراكز تسوق": {
+            "هدوء": ["مول الجوهرة - حي الروضة","سيتي ووك جدة - حي الشاطئ"],
+            "ازدحام": ["ريد سي مول - طريق الملك عبدالعزيز","مول الحمراء - حي الحمراء","جدة سيتي سنتر"]
+        },
+        "مستشفيات": {
+            "هدوء": ["مستشفى السعودي الألماني - حي الروضة","مستشفى الأمل - حي الفيصلية"],
+            "ازدحام": ["مستشفى الملك فهد - حي الروضة","مستشفى الملك عبدالعزيز الجامعي"]
+        }
+    },
+    "الدمام": {
+        "مطاعم": {
+            "هدوء": ["مطعم البيت اللبناني - حي الشاطئ","مطعم شيف الخليج - حي الفيصلية","مطعم الأصيل - حي الأندلس"],
+            "ازدحام": ["مطاعم الراشد مول","مطاعم المزرعة مول","مطاعم شارع الأمير محمد"]
+        },
+        "مقاهي": {
+            "هدوء": ["كافيه الكريستال - كورنيش الدمام","كافيه ميراج - حي الشاطئ"],
+            "ازدحام": ["كافيهات الراشد مول","كافيهات الدانة مول"]
+        },
+        "حدائق": {
+            "هدوء": ["حديقة الأمير محمد - حي الفيصلية","حديقة الأمانة - حي الشاطئ"],
+            "ازدحام": ["كورنيش الدمام - طول الكورنيش","حديقة المنار - حي المنار"]
+        },
+        "مراكز تسوق": {
+            "هدوء": ["الدانة مول - حي الشاطئ","سيتي مول - حي الأندلس"],
+            "ازدحام": ["الراشد مول - طريق الظهران","المزرعة مول - حي الفيصلية"]
+        },
+        "مستشفيات": {
+            "هدوء": ["مستشفى الموسى - حي الفيصلية","مستشفى البحر - حي الشاطئ"],
+            "ازدحام": ["مستشفى الملك فهد الجامعي","مستشفى القطيف المركزي"]
+        }
+    }
+};
+
+function searchPlaces(){
+    let city  = document.getElementById("citySelect").value;
+    let type  = document.getElementById("placeType").value;
+    let envEl = document.querySelector('input[name="env"]:checked');
+
+    if(!city){ alert("اختر المدينة"); return; }
+    if(!type){ alert("اختر نوع المكان"); return; }
+    if(!envEl){ alert("اختر مستوى البيئة"); return; }
+
+    let env = envEl.value;
+    let results = placesData[city]?.[type]?.[env] || [];
+
+    document.getElementById("resultsTitle").innerText =
+        "نتائج مقترحة في " + city + " - " + type + " (" + env + "):";
+
+    let list = document.getElementById("resultsList");
+    list.innerHTML = "";
+    results.forEach(place => {
+        let li = document.createElement("li");
+        li.innerText = place;
+        list.appendChild(li);
+    });
+    document.getElementById("resultsBox").style.display = "block";
+}
+
+// ===== الصيانة =====
+function goToMaintenancePayment(){
+    let device  = document.getElementById("deviceInput").value.trim();
+    let address = document.getElementById("m_address").value.trim();
+    if(!device||!address){ alert("يرجى إدخال نوع الجهاز والعنوان"); return; }
+    document.getElementById("r1").innerText = "صيانة: "+device;
+    document.getElementById("r2").innerText = document.getElementById("problemInput").value||"لا يوجد وصف";
+    document.getElementById("r3").innerText = address;
+    document.getElementById("r4").innerText = "50 ريال (كشف أولي)";
+    showPage("payment2");
+}
+
+// ===== الطلب السريع =====
+function goToOrderPayment(){
+    let store   = document.getElementById("storeInput").value.trim();
+    let order   = document.getElementById("itemInput").value.trim();
+    let address = document.getElementById("o_address").value.trim();
+    if(!store||!order||!address){ alert("يرجى إكمال بيانات الطلب والعنوان"); return; }
+    document.getElementById("r1").innerText = "متجر: "+store;
+    document.getElementById("r2").innerText = order;
+    document.getElementById("r3").innerText = address;
+    document.getElementById("r4").innerText = "30 ريال (توصيل)";
+    showPage("payment2");
+}
+
+// ===== قراءة النصوص للمكفوفين =====
+document.addEventListener('click', function(e){
+    let textToSpeak = "";
+    if(e.target.tagName==='BUTTON') textToSpeak = e.target.innerText;
+    else if(e.target.closest('.service-item')) textToSpeak = e.target.closest('.service-item').innerText;
+    if(textToSpeak !== ""){
+        window.speechSynthesis.cancel();
+        let utterance = new SpeechSynthesisUtterance(textToSpeak);
+        utterance.lang = 'ar-SA';
+        window.speechSynthesis.speak(utterance);
+    }
+});
+</script>
+
+</body>
+</html>
